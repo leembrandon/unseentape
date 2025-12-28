@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unseen Tape — Trading Journal & Education</title>
+    <meta
+      name="description"
+      content="The layer of the market most traders never see. A trading journal focused on orderflow, momentum, and auction market theory."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:wght@400;500;600&ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue-50: #f0f7ff;
+        --blue-100: #e0efff;
+        --blue-200: #baddff;
+        --blue-400: #36a3ff;
+        --blue-500: #0c87eb;
+        --blue-600: #0069c9;
+        --gray-50: #f9fafb;
+        --gray-100: #f3f4f6;
+        --gray-200: #e5e7eb;
+        --gray-300: #d1d5db;
+        --gray-400: #9ca3af;
+        --gray-500: #6b7280;
+        --gray-600: #4b5563;
+        --gray-700: #374151;
+        --gray-800: #1f2937;
+        --gray-900: #111827;
+        --green-600: #16a34a;
+        --red-600: #dc2626;
+        --white: #ffffff;
+        --font-display: "Newsreader", Georgia, serif;
+        --font-body: "DM Sans", -apple-system, sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background: var(--white);
+        color: var(--gray-700);
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* Simple nav */
+      nav {
+        padding: 2rem 2rem 0;
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      .nav-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .nav-brand {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--gray-900);
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: var(--gray-500);
+        font-size: 0.9rem;
+        transition: color 0.2s ease;
+      }
+
+      nav a:hover {
+        color: var(--blue-500);
+      }
+
+      nav a.active {
+        color: var(--gray-900);
+      }
+
+      /* Main content */
+      main {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 4rem 2rem 6rem;
+      }
+
+      /* Intro section */
+      .intro {
+        margin-bottom: 4rem;
+      }
+
+      .intro h1 {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        font-weight: 500;
+        color: var(--gray-900);
+        line-height: 1.3;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.02em;
+      }
+
+      .intro h1 span {
+        color: var(--blue-500);
+      }
+
+      .intro-text {
+        font-size: 1.1rem;
+        color: var(--gray-600);
+        margin-bottom: 1.5rem;
+      }
+
+      .intro-stats {
+        display: flex;
+        gap: 2rem;
+        padding: 1.5rem 0;
+        border-top: 1px solid var(--gray-100);
+        border-bottom: 1px solid var(--gray-100);
+        margin: 2rem 0;
+      }
+
+      .intro-stat {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .intro-stat-value {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--gray-900);
+      }
+
+      .intro-stat-label {
+        font-size: 0.85rem;
+        color: var(--gray-500);
+      }
+
+      /* Story section */
+      .story {
+        margin-bottom: 4rem;
+      }
+
+      .story p {
+        margin-bottom: 1.25rem;
+        font-size: 1.05rem;
+      }
+
+      .story p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Section headers */
+      .section-header {
+        margin-bottom: 2rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--gray-100);
+      }
+
+      .section-header h2 {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: var(--gray-900);
+        margin-bottom: 0.5rem;
+      }
+
+      .section-header p {
+        color: var(--gray-500);
+        font-size: 0.95rem;
+      }
+
+      /* Sessions */
+      .sessions {
+        margin-bottom: 4rem;
+      }
+
+      .session {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--gray-100);
+      }
+
+      .session:last-child {
+        border-bottom: none;
+      }
+
+      .session-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 0.75rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .session-date {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: var(--gray-900);
+      }
+
+      .session-meta {
+        display: flex;
+        gap: 1rem;
+        font-size: 0.85rem;
+        color: var(--gray-500);
+      }
+
+      .session-meta span {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+      }
+
+      .session-pnl {
+        font-weight: 600;
+      }
+
+      .session-pnl.positive {
+        color: var(--green-600);
+      }
+
+      .session-pnl.negative {
+        color: var(--red-600);
+      }
+
+      .session-notes {
+        color: var(--gray-600);
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      /* Approach section */
+      .approach {
+        margin-bottom: 4rem;
+      }
+
+      .approach-content {
+        font-size: 1.05rem;
+      }
+
+      .approach-content p {
+        margin-bottom: 1.25rem;
+      }
+
+      .approach-list {
+        background: var(--gray-50);
+        border-radius: 8px;
+        padding: 1.5rem;
+        margin: 1.5rem 0;
+      }
+
+      .approach-list h4 {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--gray-500);
+        margin-bottom: 1rem;
+      }
+
+      .approach-item {
+        display: flex;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+        font-size: 0.95rem;
+        color: var(--gray-700);
+      }
+
+      .approach-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .approach-item::before {
+        content: "→";
+        color: var(--blue-500);
+        flex-shrink: 0;
+      }
+
+      /* Coming soon / concepts */
+      .concepts {
+        background: var(--blue-50);
+        border-radius: 8px;
+        padding: 2rem;
+        margin-bottom: 4rem;
+      }
+
+      .concepts h3 {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: var(--gray-900);
+        margin-bottom: 0.75rem;
+      }
+
+      .concepts p {
+        color: var(--gray-600);
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+      }
+
+      .concepts-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .concept-tag {
+        background: var(--white);
+        color: var(--gray-700);
+        padding: 0.35rem 0.75rem;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        border: 1px solid var(--blue-100);
+      }
+
+      /* Footer */
+      footer {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 2rem;
+        border-top: 1px solid var(--gray-100);
+        text-align: center;
+        color: var(--gray-400);
+        font-size: 0.85rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 600px) {
+        .intro h1 {
+          font-size: 2rem;
+        }
+
+        .intro-stats {
+          flex-direction: column;
+          gap: 1rem;
+        }
+
+        .session-header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .session-meta {
+          margin-top: 0.25rem;
+        }
+
+        .nav-inner {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+        }
+
+        .nav-links {
+          gap: 1.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-inner">
+        <a href="#" class="nav-brand">Unseen Tape</a>
+        <div class="nav-links">
+          <a href="#sessions">Sessions</a>
+          <a href="#approach">How I Trade</a>
+          <a href="#concepts">Learn</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section class="intro">
+        <h1>The layer of the market <span>most traders never see</span>.</h1>
+        <p class="intro-text">
+          I'm Brandon. I trade futures using orderflow and momentum reading the
+          real buying and selling pressure that's invisible to most. This is my
+          journal, where I log sessions, share what I'm learning, and break down
+          the concepts that changed how I trade.
+        </p>
+
+        <div class="intro-stats">
+          <div class="intro-stat">
+            <span class="intro-stat-value">$5k+</span>
+            <span class="intro-stat-label">Payouts in 2025</span>
+          </div>
+          <div class="intro-stat">
+            <span class="intro-stat-value">~10s</span>
+            <span class="intro-stat-label">Avg trade duration</span>
+          </div>
+          <div class="intro-stat">
+            <span class="intro-stat-value">NQ</span>
+            <span class="intro-stat-label">Primary instrument</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="story">
+        <p>
+          Most traders are watching indicators and drawing trendlines. They're
+          looking at RSI, MACD, support and resistance tools that show you what
+          already happened. Meanwhile, the real action is happening underneath.
+          The orderflow. The delta. The conviction behind each move. That's the
+          unseen tape.
+        </p>
+        <p>
+          I started trading this year. I learned about orderflow and auction
+          market theory because I wanted to understand what was actually moving
+          price not lagging signals, but the real mechanics. Once I saw it, I
+          couldn't unsee it.
+        </p>
+        <p>
+          I built this site to share what I'm learning. Just to show others
+          what's underneath.
+        </p>
+      </section>
+
+      <section class="sessions" id="sessions">
+        <div class="section-header">
+          <h2>Recent sessions</h2>
+          <p>
+            What my trading actually looks like the good days and the rough
+            ones.
+          </p>
+        </div>
+
+        <div class="session">
+          <div class="session-header">
+            <span class="session-date">December 26, 2025</span>
+            <div class="session-meta">
+              <span>1 trade</span>
+              <span>0s avg</span>
+              <span class="session-pnl positive">+$389</span>
+            </div>
+          </div>
+          <p class="session-notes">
+            Clean open. Saw immediate momentum to the upside right at the bell,
+            got long into the move and caught the quick rejection. One and done
+            no reason to force anything else. Trade lasted less than a second.
+          </p>
+        </div>
+
+        <div class="session">
+          <div class="session-header">
+            <span class="session-date">December 18, 2025</span>
+            <div class="session-meta">
+              <span>11 trades</span>
+              <span>7s avg</span>
+              <span class="session-pnl positive">+$628</span>
+            </div>
+          </div>
+          <p class="session-notes">
+            Active session. Got chopped a bit early trying to catch a direction,
+            but once I saw the momentum shift around 14:38 I started riding
+            longs down the flush. Price was moving fast you could see sellers
+            stepping out and I caught multiple legs. Best stretch was
+            14:39-14:42 where I stacked four winners in a row riding momentum.
+          </p>
+        </div>
+
+        <div class="session">
+          <div class="session-header">
+            <span class="session-date">December 12, 2025</span>
+            <div class="session-meta">
+              <span>15 trades</span>
+              <span>12s avg</span>
+              <span class="session-pnl positive">+$826</span>
+            </div>
+          </div>
+          <p class="session-notes">
+            Best day of the month. Volatile tape with lots of opportunity. Got
+            caught wrong on trade tried to long into what turned out to be a
+            continuation flush. The next trade caught the short perfectly for
+            +$1,494. The 15:42-15:45 window was clean four shorts in a row as
+            price kept pushing up and I faded each pop. Ended with a nice
+            waterfall move around 15:58 where I caught multiple longs riding it
+            down.
+          </p>
+        </div>
+
+        <div class="session">
+          <div class="session-header">
+            <span class="session-date">December 10, 2025</span>
+            <div class="session-meta">
+              <span>4 trades</span>
+              <span>26s avg</span>
+              <span class="session-pnl positive">+$288</span>
+            </div>
+          </div>
+          <p class="session-notes">
+            Started rough first trade was a short that went against me for
+            -$906. Took another small loss trying to find direction. The third
+            trade caught a nice short that ripped for +$1,044 and recovered the
+            day. Came back later for one more quick scalp. Key lesson: don't
+            force the first trade of the day. Wait for the tape to show you
+            something.
+          </p>
+        </div>
+      </section>
+
+      <section class="approach" id="approach">
+        <div class="section-header">
+          <h2>How I trade</h2>
+          <p>
+            It's not traditional. I trade what I see happening, not what I think
+            will happen.
+          </p>
+        </div>
+
+        <div class="approach-content">
+          <p>
+            I have volume profile and VWAP on my charts, but honestly? They
+            don't matter. Price can be above VWAP, below it, at the top of the
+            profile, middle, wherever if orderflow is good and momentum is
+            there, I'm taking the trade.
+          </p>
+
+          <p>
+            Most of my trades last under 10 seconds. I'm not predicting where
+            price will go in an hour. I'm watching the tape right now seeing
+            buyers or sellers step in, reading conviction in how the candle
+            forms, and reacting.
+          </p>
+
+          <div class="approach-list">
+            <h4>What I'm looking for</h4>
+            <div class="approach-item">
+              Momentum — is price moving with conviction? Fast candles, clean
+              direction.
+            </div>
+            <div class="approach-item">
+              Orderflow confirmation — is delta confirming the move? Are
+              buyers/sellers actually stepping in?
+            </div>
+            <div class="approach-item">
+              Stall or continuation — is the move exhausting or accelerating? I
+              watch how the candle forms.
+            </div>
+            <div class="approach-item">
+              Quick exit — take what the market gives. If momentum shifts, I'm
+              out.
+            </div>
+          </div>
+
+          <p>
+            This style isn't for everyone. It requires focus, fast execution,
+            and the ability to read conviction in price movement. It lets me
+            take what the market gives without overstaying.
+          </p>
+        </div>
+      </section>
+
+      <section class="concepts" id="concepts">
+        <h3>Guides on what most traders never learn</h3>
+        <p>
+          The concepts behind the unseen tape orderflow, auction theory, and the
+          mechanics that actually move price. Coming soon.
+        </p>
+        <div class="concepts-list">
+          <span class="concept-tag">What is the CME</span>
+          <span class="concept-tag">How exchanges work</span>
+          <span class="concept-tag">Futures & margin</span>
+          <span class="concept-tag">Prop firms explained</span>
+          <span class="concept-tag">Volume profile</span>
+          <span class="concept-tag">Value areas</span>
+          <span class="concept-tag">Delta & cumulative delta</span>
+          <span class="concept-tag">Reading momentum</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Unseen Tape. Built by Brandon</p>
+    </footer>
+  </body>
+</html>
